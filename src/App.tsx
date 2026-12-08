@@ -1,13 +1,11 @@
 
-import {
-  BrowserRouter,
-  Navigate,
-  Route,
-  Routes,
-} from "react-router"
+import { BrowserRouter, Navigate, Route, Routes, } from "react-router"
 
 import AppLayout from "@/components/layout/AppLayout"
 import DashboardPage from "@/features/dashboard/pages/DashboardPage"
+import ProductsPage from "@/features/products/pages/ProductsPage"
+import AddProductPage from "./features/products/pages/AddProductPage"
+import EditProductPage from "@/features/products/pages/EditProductPage"
 
 function App() {
   return (
@@ -17,6 +15,11 @@ function App() {
           <Route index element={<Navigate to="/dashboard" replace />} />
 
           <Route path="dashboard" element={<DashboardPage />} />
+          <Route path="products" element={<ProductsPage />} />
+          <Route path="products/new" element={<AddProductPage />} />
+          <Route path="products/:id/edit" element={<EditProductPage />} />
+
+
         </Route>
 
         <Route
